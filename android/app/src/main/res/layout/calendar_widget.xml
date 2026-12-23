@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="14dp"
+    android:background="#172033">
+    <TextView android:id="@+id/widget_title" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="تقویم" android:textColor="#FFFFFF"
+        android:textSize="17sp" android:textStyle="bold" />
+    <TextView android:id="@+id/widget_date" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="امروز" android:textColor="#9CC9FF"
+        android:textSize="14sp" android:paddingTop="4dp" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="کارهای امروز" android:textColor="#FFFFFF" android:textStyle="bold"
+        android:textSize="13sp" android:paddingTop="10dp" />
+    <TextView android:id="@+id/widget_tasks" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:text="برای امروز کاری ثبت نشده است"
+        android:textColor="#E5EAF2" android:textSize="12sp" android:paddingTop="6dp"
+        android:maxLines="6" android:ellipsize="end" />
+</LinearLayout>
