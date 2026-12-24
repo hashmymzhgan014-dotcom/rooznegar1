@@ -29,7 +29,11 @@ jobs:
 
       - name: Check old Android plugins
         run: |
-          grep -R -nE 'PluginRegistry\.Registrar|registerWith\(Registrar' "$HOME/.pub-cache/hosted/pub.dev" --include='*.java' --include='*.kt' || true
+          echo "Checking Android manifests..."
+          grep -RInE 'io\.flutter\.app|FlutterApplication|FlutterActivity' android --include='*.xml' || true
+
+          echo "Checking old plugin registration..."
+          grep -RInE 'PluginRegistry\.Registrar|registerWith\(Registrar' . --include='*.java' --include='*.kt' --include='*.dart' || true
 
       - name: Build APK
         run: flutter build apk --release -v
@@ -39,3 +43,4 @@ jobs:
         with:
           name: rooznegar-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
