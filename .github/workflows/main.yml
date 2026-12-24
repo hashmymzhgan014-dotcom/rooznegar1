@@ -23,6 +23,10 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Show dependency versions
+        run: |
+          cat pubspec.lock
+
       - name: Check old Android plugins
         run: |
           grep -R -nE 'PluginRegistry\.Registrar|registerWith\(Registrar' "$HOME/.pub-cache/hosted/pub.dev" --include='*.java' --include='*.kt' || true
