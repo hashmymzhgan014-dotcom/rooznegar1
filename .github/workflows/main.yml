@@ -31,20 +31,24 @@ jobs:
         run: flutter --version
 
       - name: Install Dependencies
-        run: flutter pub get
+        run: |
+          flutter clean
+          flutter pub get
 
       - name: Check Android Files
         run: |
           echo "Checking Android project..."
           find android -name AndroidManifest.xml -print
+          echo "Checking MainActivity..."
+          find android -name "MainActivity.*" -print
 
       - name: Find old Android embedding
         run: |
           echo "Searching project..."
-          grep -RInE 'io\.flutter\.app\.(FlutterApplication|FlutterActivity|FlutterFragmentActivity)|PluginRegistry\.Registrar|registerWith\(Registrar' android --include='*.xml' --include='*.java' --include='*.kt' || true
+          grep -RInE 'io\.flutter\.app|PluginRegistry\.Registrar|registerWith\(Registrar' android lib --include='*.xml' --include='*.java' --include='*.kt' --include='*.dart' || true
 
           echo "Searching installed plugins..."
-          grep -RInE 'io\.flutter\.app\.(FlutterApplication|FlutterActivity|FlutterFragmentActivity)|PluginRegistry\.Registrar|registerWith\(Registrar' "$HOME/.pub-cache/hosted/pub.dev" --include='*.xml' --include='*.java' --include='*.kt' --exclude-dir=example || true
+          grep -RInE 'io\.flutter\.app|PluginRegistry\.Registrar|registerWith\(Registrar' "$HOME/.pub-cache/hosted/pub.dev" --include='*.java' --include='*.kt' --include='*.xml' || true
 
       - name: Build APK
         run: flutter build apk --release -v
