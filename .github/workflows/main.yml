@@ -50,6 +50,13 @@ jobs:
           echo "Searching installed plugins..."
           grep -RInE 'io\.flutter\.app|PluginRegistry\.Registrar|registerWith\(Registrar' "$HOME/.pub-cache/hosted/pub.dev" --include='*.java' --include='*.kt' --include='*.xml' || true
 
+      - name: Verify Main Manifest
+        run: |
+          echo "MAIN MANIFEST:"
+          cat android/app/src/main/AndroidManifest.xml
+          echo "EMBEDDING CHECK:"
+          grep -nE 'application|FlutterApplication|flutterEmbedding|android:value' android/app/src/main/AndroidManifest.xml
+
       - name: Build APK
         run: flutter build apk --release -v
 
