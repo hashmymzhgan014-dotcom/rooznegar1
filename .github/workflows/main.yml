@@ -26,20 +26,21 @@ jobs:
       - name: Show dependency versions
         run: flutter pub deps
 
-      - name: Fix old text in home_widget example
-        run: |
-          FILE=$(find "$HOME/.pub-cache/hosted/pub.dev" -path "*/home_widget-*/example/android/app/src/main/AndroidManifest.xml" | head -n 1)
-
-          if [ -n "$FILE" ]; then
-            sed -i 's/io\.flutter\.app\.FlutterApplication/legacy FlutterApplication/g' "$FILE"
-            echo "Example manifest checked."
-          else
-            echo "Example manifest not found."
-          fi
-
       - name: Find old Android plugins
         run: |
+          echo "Searching for old Android embedding..."
           grep -RInE 'io\.flutter\.app|PluginRegistry\.Registrar|registerWith\(Registrar' "$HOME/.pub-cache/hosted/pub.dev" --include='*.java' --include='*.kt' --include='*.xml' || true
+
+      - name: Verify Android manifest
+        run: |
+          echo "CURRENT DIRECTORY:"
+          pwd
+          echo "CURRENT COMMIT:"
+          git rev-parse HEAD
+          echo "ANDROID MANIFEST:"
+          cat android/app/src/main/AndroidManifest.xml
+          echo "EMBEDDING VERSION:"
+          grep -n "flutterEmbedding" android/app/src/main/AndroidManifest.xml
 
       - name: Build APK
         run: flutter build apk --release -v
