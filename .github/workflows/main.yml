@@ -38,8 +38,16 @@ jobs:
           echo "Checking Android project..."
           find android -name AndroidManifest.xml -print
 
+      - name: Find old Android embedding
+        run: |
+          echo "Searching project..."
+          grep -RInE 'io\.flutter\.app\.(FlutterApplication|FlutterActivity|FlutterFragmentActivity)|PluginRegistry\.Registrar|registerWith\(Registrar' android --include='*.xml' --include='*.java' --include='*.kt' || true
+
+          echo "Searching installed plugins..."
+          grep -RInE 'io\.flutter\.app\.(FlutterApplication|FlutterActivity|FlutterFragmentActivity)|PluginRegistry\.Registrar|registerWith\(Registrar' "$HOME/.pub-cache/hosted/pub.dev" --include='*.xml' --include='*.java' --include='*.kt' --exclude-dir=example || true
+
       - name: Build APK
-        run: flutter build apk --release
+        run: flutter build apk --release -v
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
