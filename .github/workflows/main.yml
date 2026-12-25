@@ -14,36 +14,31 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          channel: stable
+          flutter-version: '3.24.5'
           cache: true
 
-      - name: Install dependencies
+      - name: Flutter Version
+        run: flutter --version
+
+      - name: Install Dependencies
         run: flutter pub get
 
-      - name: Show dependency versions
-        run: flutter pub deps
-
-      - name: Find old Android plugins
+      - name: Check Android Files
         run: |
-          echo "Searching for old Android embedding..."
-          grep -RInE 'io\.flutter\.app|PluginRegistry\.Registrar|registerWith\(Registrar' "$HOME/.pub-cache/hosted/pub.dev" --include='*.java' --include='*.kt' --include='*.xml' || true
-
-      - name: Verify Android manifest
-        run: |
-          echo "CURRENT DIRECTORY:"
-          pwd
-          echo "CURRENT COMMIT:"
-          git rev-parse HEAD
-          echo "ANDROID MANIFEST:"
-          cat android/app/src/main/AndroidManifest.xml
-          echo "EMBEDDING VERSION:"
-          grep -n "flutterEmbedding" android/app/src/main/AndroidManifest.xml
+          echo "Checking Android project..."
+          find android -name AndroidManifest.xml -print
 
       - name: Build APK
-        run: flutter build apk --release -v
+        run: flutter build apk --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
