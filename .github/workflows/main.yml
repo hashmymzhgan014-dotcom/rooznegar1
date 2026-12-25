@@ -24,16 +24,12 @@ jobs:
         run: flutter pub get
 
       - name: Show dependency versions
-        run: |
-          cat pubspec.lock
+        run: flutter pub deps
 
-      - name: Check old Android plugins
+      - name: Find old Android plugins
         run: |
-          echo "Checking Android manifests..."
-          grep -RInE 'io\.flutter\.app|FlutterApplication|FlutterActivity' android --include='*.xml' || true
-
-          echo "Checking old plugin registration..."
-          grep -RInE 'PluginRegistry\.Registrar|registerWith\(Registrar' . --include='*.java' --include='*.kt' --include='*.dart' || true
+          echo "Searching for old Android embedding..."
+          grep -RInE 'io\.flutter\.app|PluginRegistry\.Registrar|registerWith\(Registrar' "$HOME/.pub-cache/hosted/pub.dev" --include='*.java' --include='*.kt' --include='*.xml' || true
 
       - name: Build APK
         run: flutter build apk --release -v
