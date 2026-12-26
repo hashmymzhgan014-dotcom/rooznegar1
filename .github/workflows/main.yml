@@ -35,6 +35,26 @@ jobs:
       - name: Install Dependencies
         run: flutter pub get
 
+      - name: Show Dependencies
+        run: flutter pub deps --style=tree
+
+      - name: Check Old Android Plugins
+        run: |
+          echo "Checking old Android embedding references..."
+
+          grep -RInE \
+          'PluginRegistry\.Registrar|registerWith\(.*Registrar|io\.flutter\.app\.|flutterEmbedding.*value="1"' \
+          "$HOME/.pub-cache/hosted/pub.dev" \
+          --include='*.java' \
+          --include='*.kt' \
+          --include='*.xml' \
+          || true
+
+      - name: Verify Main Manifest
+        run: |
+          echo "MAIN MANIFEST:"
+          cat android/app/src/main/AndroidManifest.xml
+
       - name: Build APK
         run: flutter build apk --release -v
 
