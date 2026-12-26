@@ -38,17 +38,22 @@ jobs:
       - name: Show Dependencies
         run: flutter pub deps --style=tree
 
-      - name: Check Old Android Plugins
+      - name: Find Legacy Android Plugins
         run: |
-          echo "Checking old Android embedding references..."
+          echo "Checking Android manifests..."
+
+          find android "$HOME/.pub-cache/hosted/pub.dev" \
+            -name AndroidManifest.xml -type f -print0 |
+          xargs -0 grep -nHE \
+            'io\.flutter\.app\.(FlutterApplication|FlutterActivity|FlutterFragmentActivity)' \
+            || true
+
+          echo "Checking old Java and Kotlin registration..."
 
           grep -RInE \
-          'PluginRegistry\.Registrar|registerWith\(.*Registrar|io\.flutter\.app\.|flutterEmbedding.*value="1"' \
-          "$HOME/.pub-cache/hosted/pub.dev" \
-          --include='*.java' \
-          --include='*.kt' \
-          --include='*.xml' \
-          || true
+            'PluginRegistry\.Registrar|registerWith\(.*Registrar' \
+            "$HOME/.pub-cache/hosted/pub.dev" \
+            --include='*.java' --include='*.kt' || true
 
       - name: Verify Main Manifest
         run: |
